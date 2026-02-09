@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LightDial | Professional Lighting Control for Stream Deck +</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-amber: #ffaa00;
+            --bg-black: #000000;
+            --bg-dark: #0a0a0a;
+            --text-main: #ffffff;
+            --text-dim: #cccccc;
+            --border-dim: #222222;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav */
+        nav {
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--border-dim);
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .logo span { color: var(--brand-amber); }
+        .logo-sub {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .badge-v {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2.5rem;
+            color: var(--brand-amber);
+        }
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.04em;
+        }
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-dim);
+            margin-bottom: 3.5rem;
+            line-height: 1.5;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Waitlist Form */
+        .waitlist-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #0a0a0a;
+            padding: 8px;
+            border: 1px solid #222;
+            border-radius: 14px;
+            display: flex;
+            gap: 8px;
+        }
+        .waitlist-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 0 20px;
+            color: #fff;
+            font-weight: 600;
+            outline: none;
+        }
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 56px;
+            padding: 0 32px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.15s ease-in-out;
+            cursor: pointer;
+            border: none;
+            line-height: 1;
+            background-color: var(--brand-amber);
+            color: #000;
+        }
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+            color: #000;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .gallery-title {
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--brand-amber);
+            margin-bottom: 3rem;
+        }
+        .gallery-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+        }
+        .gallery-tab {
+            padding: 12px 20px;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .gallery-tab.active {
+            background: var(--brand-amber);
+            color: #000;
+            border-color: var(--brand-amber);
+        }
+
+        .gallery-content {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #050505;
+            border: 1px solid #111;
+            border-radius: 16px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-item {
+            display: none;
+            width: 100%;
+            padding: 60px 40px;
+            flex-direction: column;
+            align-items: center;
+        }
+        .gallery-item.active {
+            display: flex;
+        }
+        .gallery-image-placeholder {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 2/1;
+            background: #000;
+            border: 2px dashed #222;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #333;
+            text-transform: uppercase;
+            margin-bottom: 2.5rem;
+        }
+        .gallery-desc {
+            max-width: 650px;
+            color: var(--text-dim);
+            line-height: 1.6;
+            font-size: 1.2rem;
+        }
+
+        /* Brands */
+        .brands-section {
+            padding: 120px 24px;
+            background: #030303;
+            text-align: center;
+            border-top: 1px solid var(--border-dim);
+        }
+        .brands-label {
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #444;
+            margin-bottom: 4rem;
+        }
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .brand-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+        .brand-icon-box {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .brand-item:hover .brand-icon-box {
+            transform: scale(1.1);
+        }
+        .brand-icon-img {
+            width: 100%;
+            height: 100%;
+            filter: brightness(0) invert(0.5);
+            transition: filter 0.2s;
+        }
+        .brand-item:hover .brand-icon-img {
+            filter: brightness(0) invert(1);
+        }
+        .bi-icon {
+            font-size: 40px;
+            color: #666;
+            transition: color 0.2s;
+        }
+        .brand-item:hover .bi-icon {
+            color: #fff;
+        }
+        .brand-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #555;
+            transition: color 0.2s;
+        }
+        .brand-item:hover .brand-name {
+            color: var(--text-main);
+        }
+
+        footer {
+            padding: 120px 24px;
+            text-align: center;
+            color: #333;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .hero p { font-size: 1.2rem; }
+            .waitlist-container { flex-direction: column; padding: 16px; border-radius: 16px; }
+            .waitlist-input { padding: 15px 0; border-bottom: 1px solid #222; margin-bottom: 8px; }
+            .brand-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">LIGHT<span>DIAL</span></div>
+        <div class="logo-sub">Store Release Coming Soon</div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="badge-v">Coming Soon to Stream Deck Store</div>
+    <h1>Dial in your lighting <br>exactly how you want it.</h1>
+    <p>The professional lighting suite for Stream Deck + encoders. Manage all your smart lights with precision dials, interactive LCD layouts, and one-tap scenes.</p>
+    
+    <form class="waitlist-container" id="waitlistForm">
+        <input type="email" id="emailInput" class="waitlist-input" placeholder="Enter your email address" required>
+        <button type="submit" id="submitBtn" class="btn-cta">Notify Me</button>
+    </form>
+    <div id="formMessage" style="margin-top: 1.5rem; color: #ffaa00; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; display: none;"></div>
+    <div id="waitlistSubtext" style="margin-top: 1.5rem; color: #444; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">Join the waitlist for the v1.0 launch</div>
+</section>
+
+<section class="gallery-section">
+    <div class="gallery-title">Choose Your Style</div>
+    
+    <div class="gallery-tabs">
+        <div class="gallery-tab active" onclick="showLayout('bar')">Bar</div>
+        <div class="gallery-tab" onclick="showLayout('gauge')">Gauge</div>
+        <div class="gallery-tab" onclick="showLayout('large')">Large Value</div>
+        <div class="gallery-tab" onclick="showLayout('segments')">Segments</div>
+        <div class="gallery-tab" onclick="showLayout('fill')">Fill</div>
+        <div class="gallery-tab" onclick="showLayout('minimal')">Minimal</div>
+    </div>
+
+    <div class="gallery-content">
+        <div id="bar" class="gallery-item active">
+            <div class="gallery-image-placeholder">[ SCREENSHOT: BAR LAYOUT ]</div>
+            <div class="gallery-desc">The standard horizontal progress bar. Clean, intuitive, and shows everything you need at a glance. Available in standard, compact, hero, edge, and bottom variants.</div>
+        </div>
+        <div id="gauge" class="gallery-item">
+            <div class="gallery-image-placeholder">[ SCREENSHOT: GAUGE LAYOUT ]</div>
+            <div class="gallery-desc">A beautiful semi-circular arc for a "real dial" feel. Perfect for high-precision brightness and temperature adjustments.</div>
+        </div>
+        <div id="large" class="gallery-item">
+            <div class="gallery-image-placeholder">[ SCREENSHOT: LARGE VALUE ]</div>
+            <div class="gallery-desc">Maximum readability. A bold number dominates the display, making it easy to read from across the room.</div>
+        </div>
+        <div id="segments" class="gallery-item">
+            <div class="gallery-image-placeholder">[ SCREENSHOT: SEGMENTS ]</div>
+            <div class="gallery-desc">Tactile visual feedback using discrete blocks. Satisfying to watch as segments light up with every tick of the dial.</div>
+        </div>
+        <div id="fill" class="gallery-item">
+            <div class="gallery-image-placeholder">[ SCREENSHOT: FILL ]</div>
+            <div class="gallery-desc">Immersive and bold. The entire background fills based on the value, making the whole LCD an indicator of your light's state.</div>
+        </div>
+        <div id="minimal" class="gallery-item">
+            <div class="gallery-image-placeholder">[ SCREENSHOT: MINIMAL ]</div>
+            <div class="gallery-desc">Distraction-free control. Just the essential value with zero clutter. For the ultimate minimalist setup.</div>
+        </div>
+    </div>
+</section>
+
+<section class="brands-section">
+    <div class="nav-container">
+        <div class="brands-label">Supported Providers</div>
+        <div class="brand-grid">
+            <div class="brand-item">
+                <div class="brand-icon-box"><img class="brand-icon-img" src="https://cdn.simpleicons.org/smartthings" alt="SmartThings"></div>
+                <div class="brand-name">SmartThings</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><img class="brand-icon-img" src="https://cdn.simpleicons.org/philipshue" alt="Philips Hue"></div>
+                <div class="brand-name">Philips Hue</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><img class="brand-icon-img" src="https://cdn.simpleicons.org/homeassistant" alt="Home Assistant"></div>
+                <div class="brand-name">Home Assistant</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><i class="bi bi-lightbulb-fill bi-icon"></i></div>
+                <div class="brand-name">Govee</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><i class="bi bi-fire bi-icon"></i></div>
+                <div class="brand-name">WLED</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><img class="brand-icon-img" src="https://cdn.simpleicons.org/lifx" alt="LIFX"></div>
+                <div class="brand-name">LIFX</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><i class="bi bi-grid-3x3-gap-fill bi-icon"></i></div>
+                <div class="brand-name">Nanoleaf</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><img class="brand-icon-img" src="https://cdn.simpleicons.org/tuya" alt="Tuya"></div>
+                <div class="brand-name">Tuya</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><i class="bi bi-braces bi-icon"></i></div>
+                <div class="brand-name">Webhooks</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><i class="bi bi-sliders bi-icon"></i></div>
+                <div class="brand-name">Lutron</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><img class="brand-icon-img" src="https://cdn.simpleicons.org/elgato" alt="Elgato"></div>
+                <div class="brand-name">Elgato</div>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon-box"><i class="bi bi-plus-circle-fill bi-icon"></i></div>
+                <div class="brand-name">And More</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Abbertant Objects. To be available on the Elgato Stream Deck Store.</p>
+</footer>
+
+<script>
+    function showLayout(id) {
+        document.querySelectorAll('.gallery-tab').forEach(tab => {
+            tab.classList.remove('active');
+            if (tab.innerText.toLowerCase().replace(' ', '') === id) {
+                tab.classList.add('active');
+            }
+        });
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        document.getElementById(id).classList.add('active');
+    }
+
+    // Waitlist Form Logic
+    const WORKER_URL = "https://lightdial-auth.abbertantobjects.workers.dev"; // Update this with your actual Worker URL
+
+    document.getElementById('waitlistForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value;
+        const btn = document.getElementById('submitBtn');
+        const msg = document.getElementById('formMessage');
+        const subtext = document.getElementById('waitlistSubtext');
+
+        btn.disabled = true;
+        btn.innerText = 'Sending...';
+
+        try {
+            const res = await fetch(`${WORKER_URL}/waitlist`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+
+            if (res.ok) {
+                document.getElementById('waitlistForm').style.display = 'none';
+                subtext.style.display = 'none';
+                msg.innerText = 'Success! We\'ll be in touch.';
+                msg.style.display = 'block';
+            } else {
+                throw new Error('Failed to join');
+            }
+        } catch (err) {
+            btn.disabled = false;
+            btn.innerText = 'Notify Me';
+            alert('Something went wrong. Please try again.');
+        }
+    });
+</script>
+
+</body>
+</html>
